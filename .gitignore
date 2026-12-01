@@ -1,0 +1,13 @@
+node_modules/
+# SQLite database, WAL files and the e-mail outbox: runtime data, never commit
+data/
+*.db
+*.db-wal
+*.db-shm
+tmp-sec-data/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

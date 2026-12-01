@@ -1,0 +1,8 @@
+.git
+data
+tmp-sec-data
+.env
+.env.*
+!.env.example
+*.log
+node_modules

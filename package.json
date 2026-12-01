@@ -1,0 +1,8 @@
+{
+  "name": "la-pista",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LA PISTA tennis club — website with booking backend (no dependencies)",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning server.js" }
+}

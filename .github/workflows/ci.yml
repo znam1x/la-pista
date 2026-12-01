@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  security-battery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start a throwaway server
+        run: |
+          TRUST_PROXY=1 PORT=8300 DATA_DIR=./tmp-sec-data ADMIN_PASSWORD='Adm1n-Test-Passw0rd!' \
+            node --disable-warning=ExperimentalWarning server.js &
+          sleep 3
+      - name: Run the attack battery
+        run: node security-test.js 8300 ./tmp-sec-data

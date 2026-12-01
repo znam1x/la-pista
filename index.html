@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA PISTA – Tenis premium en Godella</title>
+<meta name="description" content="LA PISTA es un club de tenis premium en Godella. 27 pistas – tierra batida, pista dura, indoor y pista central. Reserva tu pista 08:00–24:00.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14281d">
+<meta property="og:type" content="website"><meta property="og:title" content="LA PISTA – Tenis premium en Godella"><meta property="og:description" content="27 pistas de tierra batida, pista dura e indoor. Reserva online, 08:00–24:00.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsClub","name":"LA PISTA Tennis Club","sport":"Tennis","address":{"@type":"PostalAddress","streetAddress":"Carrer Torres de Quart, 1","postalCode":"46110","addressLocality":"Godella","addressRegion":"Valencia","addressCountry":"ES"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:59"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:24px;text-align:center">LA PISTA – Tenis premium en Godella, Valencia. Activa JavaScript para reservar tu pista online.</p></noscript>
+<div class="cursor" id="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="#home" class="logo">LA PISTA</a>
+    <nav class="nav" id="nav">
+      <a href="#home" data-i18n="nav.home">Inicio</a><a href="#quickBook" data-i18n="nav.booking">Reservar</a><a href="#intro" data-i18n="nav.club">El Club</a><a href="#courtsSection" data-i18n="nav.courts">Pistas</a><a href="#coaching" data-i18n="nav.coaching">Entrenadores</a><a href="#membership" data-i18n="nav.membership">Membresías</a><a href="#demand" data-i18n="nav.occupancy">Ocupación</a><a href="#events" data-i18n="nav.events">Eventos</a><a href="#location" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="header__actions">
+      <button class="lang-switch" id="langSwitch">ES / EN</button>
+      <button class="login-link" id="loginBtn" data-i18n="nav.login">Iniciar sesión</button>
+      <button class="btn btn--accent btn--small" id="headerBook" data-i18n="nav.book">RESERVAR PISTA</button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" data-i18n="nav.home">Inicio</a><a href="#quickBook" data-i18n="nav.booking">Reservar</a><a href="#intro" data-i18n="nav.club">El Club</a><a href="#courtsSection" data-i18n="nav.courts">Pistas</a><a href="#coaching" data-i18n="nav.coaching">Entrenadores</a><a href="#membership" data-i18n="nav.membership">Membresías</a><a href="#demand" data-i18n="nav.occupancy">Ocupación</a><a href="#events" data-i18n="nav.events">Eventos</a><a href="#location" data-i18n="nav.contact">Contacto</a>
+    <button class="lang-switch" id="mobileLangSwitch" aria-label="Change language">ES / EN</button>
+    <button class="btn btn--accent" onclick="openBooking()" data-i18n="nav.book">RESERVAR PISTA</button>
+    <button class="btn btn--ghost" id="mobileLoginBtn" type="button">INICIAR SESIÓN</button>
+  </div>
+</header>
+
+
+
+<main>
+<section class="hero" id="home">
+  <div class="hero__bg" id="heroBg"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <h1 class="hero__title">
+      <span class="reveal-text"><em data-i18n="hero.line1">LA</em> <span data-i18n="hero.line1b">PISTA</span></span>
+      <span class="reveal-text delay1" data-i18n="hero.line2">TU JUEGO</span>
+    </h1>
+    <p class="hero__sub reveal delay2" data-i18n="hero.sub">Tenis premium en Godella – tierra batida, pista dura e indoor<br>abierto a diario 08:00 – 24:00</p>
+    <div class="hero__ctas reveal delay3">
+      <button class="btn btn--accent" onclick="openBooking()"><span data-i18n="hero.cta1">RESERVAR PISTA</span> <span>→</span></button>
+      <a href="#intro" class="btn btn--ghost" data-i18n="hero.cta2">DESCUBRIR EL CLUB</a>
+    </div>
+  </div>
+  <div class="hero__bottom">
+    <div class="hero__meta">
+      <span data-i18n="address.hero">CARRER TORRES DE QUART, 1 – 46110 GODELLA, VALENCIA</span>
+      <span data-i18n="hero.hours">08:00 – 24:00 · ABIERTO TODOS LOS DÍAS</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--book" id="quickBook">
+  <div class="container">
+    <div class="book-panel">
+      <div class="book-panel__head">
+        <div class="label" style="color:var(--accent-light)" data-i18n="sections.booking">RESERVA</div>
+        <h3 data-i18n="booking.find">Encuentra tu pista</h3>
+        <p data-i18n="booking.check">Consulta la disponibilidad y reserva tu pista en menos de un minuto.</p>
+      </div>
+      <form class="quickbook-form" id="quickBookForm" onsubmit="return false">
+        <label><span data-i18n="form.date">Fecha</span><input type="date" id="qbDate" onchange="qbSet('date',this.value)"></label>
+        <label><span data-i18n="form.time">Hora</span><select id="qbTime" onchange="qbSet('time',this.value)"></select></label>
+        <label><span data-i18n="form.duration">Duración</span><select id="qbDuration" onchange="qbSet('duration',this.value)"><option value="" data-i18n="form.selectDuration">Elige duración</option><option value="60" data-i18n="dur.60">1 hora</option><option value="90" data-i18n="dur.90">1 hora y 30 minutos</option><option value="120" data-i18n="dur.120">2 horas</option><option value="150" data-i18n="dur.150">2 horas y 30 minutos</option><option value="180" data-i18n="dur.180">3 horas</option><option value="210" data-i18n="dur.210">3 horas y 30 minutos</option><option value="240" data-i18n="dur.240">4 horas</option></select></label>
+        <label class="qb-wide"><span data-i18n="form.courtType">Tipo de pista</span><select id="qbCourtType" onchange="qbSet('surface',this.value)"><option value="" data-i18n="form.selectCourtType">Elige tipo</option><option value="clay" data-i18n="form.typeClay">Tierra batida - exterior</option><option value="hard" data-i18n="form.typeHard">Pista dura - exterior</option><option value="indoorClay" data-i18n="form.typeIndoorClay">Tierra batida - cubierta</option><option value="indoorHard" data-i18n="form.typeIndoorHard">Pista dura - cubierta</option><option value="premium" data-i18n="form.typePremium">Pista premium - cubierta</option><option value="center" data-i18n="form.typeCenter">Pista central</option></select></label>
+        <label class="qb-wide"><span data-i18n="form.courtNumber">Número de pista</span><select id="qbCourt" onchange="qbSet('court',this.value)"></select></label>
+        <div class="quickbook-actions">
+          <button class="btn btn--accent" id="qbBookBtn" onclick="handleQuickBook()" data-i18n="form.bookCourt" disabled>RESERVAR PISTA →</button>
+          <button class="btn btn--ghost" id="qbCoachBtn" onclick="quickBookWithCoach()" data-i18n="booking.bookWithCoach">RESERVAR CON COACH</button>
+        </div>
+        <p class="qb-hint" id="qbHint" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--intro" id="intro">
+  <div class="container">
+    <div class="intro__grid">
+      <div class="intro__left">
+        <div class="label" data-i18n="sections.club">EL CLUB</div>
+        <h2 class="headline" data-i18n="intro.headline">Tenis,<br><em>sin</em><br>distracciones</h2>
+      </div>
+      <div class="intro__right">
+        <p class="lead" data-i18n="intro.lead">Un destino de tenis premium diseñado en torno al juego, las personas y la luz. Arquitectura, silencio y precisión – para que solo escuches la pelota.</p>
+        <p class="body" data-i18n="intro.body">Veintisiete pistas entre piedra, hormigón, palmeras y luz cálida al atardecer. Sin ruido. Sin artificios. Solo la pista, la red y tu ritmo. LA PISTA está hecha para quienes valoran el enfoque, la belleza y el tiempo bien empleado.</p>
+        <div class="intro__stats">
+          <div><strong>27</strong><span data-i18n="stats.courts">pistas</span></div>
+          <div><strong>16+</strong><span data-i18n="stats.hours">horas al día</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--courts" id="courtsSection">
+  <div class="container">
+    <div class="section__head courts-head--unified">
+      <div class="courts-heading">
+        <div class="label" data-i18n="sections.courts">PISTAS</div>
+        <h2 class="headline headline--small" data-i18n="courts.headline">Veintisiete<br>formas de <em>jugar</em></h2>
+        <div class="big-number courts-count"><span>27</span><span class="count-label" data-i18n="courts.countLabel">Pistas</span></div>
+      </div>
+      <p class="body" data-i18n="courts.desc">De la tierra batida al aire libre bajo palmeras al indoor premium con iluminación profesional. Cada pista está calibrada para ritmo, bote y silencio.</p>
+    </div>
+    <div class="courts-carousel" id="courtTypes"></div>
+    <p class="courts-hint" data-i18n="courts.hint">Selecciona una categoría para reservar. Las 27 pistas siguen disponibles en el sistema de reservas.</p>
+  </div>
+</section>
+
+<section class="section section--coaching" id="coaching">
+  <div class="container">
+    <div class="label" data-i18n="sections.coaching">ENTRENAMIENTO</div>
+    <div class="coaching__head">
+      <h2 class="headline" data-i18n="coaching.headline">Juega<br><em>mejor</em></h2>
+      <p class="body" data-i18n="coaching.body">Entrenamiento individual, en grupo, junior y de rendimiento. Doce entrenadores que hablan ocho idiomas y trabajan con claridad, técnica y calma.</p>
+      <p class="coach-discount-note coach-discount-note--section" data-i18n="coaching.discount">Cuanto más larga la sesión, más barata cada hora adicional: −11 % por hora.</p>
+      <div class="coaching-cats" id="coachFilters">
+        <button class="chip active" data-coach-filter="all" data-i18n="coach.filterAll">TODOS</button>
+        <button class="chip" data-coach-filter="private" data-i18n="coach.private">Clases privadas</button>
+        <button class="chip" data-coach-filter="group" data-i18n="coach.group">Grupos</button>
+        <button class="chip" data-coach-filter="junior" data-i18n="coach.junior">Academia junior</button>
+        <button class="chip" data-coach-filter="performance" data-i18n="coach.performance">Rendimiento</button>
+        <button class="chip" data-coach-filter="beginner" data-i18n="coach.beginner">Iniciación</button>
+        <button class="chip" data-coach-filter="match" data-i18n="coach.match">Preparación para partidos</button>
+      </div>
+    </div>
+    <div class="coaches-grid" id="coachesGrid"></div>
+    <div class="center"><button class="btn btn--ghost" onclick="openCoachBooking()" data-i18n="coaching.book">RESERVAR ENTRENADOR</button></div>
+  </div>
+</section>
+
+<section class="section section--membership" id="membership">
+  <div class="container">
+    <div class="label" data-i18n="sections.membership">MEMBRESÍA</div>
+    <h2 class="headline" data-i18n="membership.headline">Pertenece<br><em>a la pista</em></h2>
+    <div id="memberFinder"></div>
+    <div class="membership-grid" id="membershipGrid"></div>
+    <p class="member-fineprint" id="memberFine"></p>
+  </div>
+</section>
+
+<section class="section section--demand" id="demand">
+  <div class="container">
+    <div class="label" data-i18n="demand.label">DISPONIBILIDAD HABITUAL</div>
+    <h2 class="headline headline--small" data-i18n="demand.title">Ocupación<br><em>por día</em></h2>
+    <p class="body small" data-i18n="demand.sub">Ocupación habitual por franja horaria. La disponibilidad exacta se muestra al reservar.</p>
+    <div class="demand-days" id="demandDays"></div>
+    <div class="demand-panel" id="demandPanel"></div>
+  </div>
+</section>
+
+<section class="section section--events" id="events">
+  <div class="container">
+    <div class="label" data-i18n="sections.events">EVENTOS Y TORNEOS</div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<section class="section section--reviews" id="reviews">
+  <div class="container">
+    <div class="label" data-i18n="sections.reviews">OPINIONES</div>
+    <div class="review-stage" id="reviewStage">
+      <div class="review-card" id="reviewCard"></div>
+      <div class="review-controls"><button id="prevReview" aria-label="Anterior">←</button><div class="dots" id="reviewDots"></div><button id="nextReview" aria-label="Siguiente">→</button><button class="review-pause" id="reviewPause" type="button" aria-pressed="false" data-i18n="reviews.pause">Pausa</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--location" id="location">
+  <div class="container location__grid">
+    <div>
+      <div class="label" data-i18n="sections.location">UBICACIÓN</div>
+      <h2 class="headline headline--small">Godella</h2>
+      <p class="body" data-i18n="address.location">Carrer Torres de Quart, 1<br>46110 Godella, Valencia<br>España</p>
+      <p class="body small">08:00 – 24:00 <span data-i18n="address.daily">a diario</span><br>+34 96 100 47 00<br>hola@lapista.es</p>
+      <div class="contact-form" id="contactFormWrap">
+        <h4 data-i18n="contact.title">Contacto</h4>
+        <form id="contactForm" onsubmit="submitContact();return false">
+          <input id="contactName" placeholder="Nombre" required data-i18n-placeholder="contact.name" data-i18n-aria="contact.name" aria-label="Nombre"><input id="contactEmail" placeholder="Correo electrónico" type="email" required data-i18n-placeholder="contact.email" data-i18n-aria="contact.email" aria-label="Correo electrónico">
+          <input id="contactPhone" placeholder="Teléfono" data-i18n-placeholder="contact.phone" data-i18n-aria="contact.phone" aria-label="Teléfono"><select id="contactTopic" data-i18n-aria="contact.topic" aria-label="Motivo de contacto"><option value="general" data-i18n="contact.topicGeneral">Consulta general</option><option value="booking" data-i18n="contact.topicBooking">Reserva</option><option value="coaching" data-i18n="contact.topicCoaching">Entrenamiento</option><option value="membership" data-i18n="contact.topicMembership">Membresía</option><option value="events" data-i18n="contact.topicEvents">Eventos</option></select>
+          <textarea id="contactMessage" placeholder="Mensaje" rows="3" data-i18n-placeholder="contact.message" data-i18n-aria="contact.message" aria-label="Mensaje"></textarea>
+          <div class="hp-field" aria-hidden="true"><label>Website <input id="contactWebsite" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn--accent" type="submit" data-i18n="contact.send">ENVIAR MENSAJE</button>
+          <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="map-mock">
+      <div class="map-mock__canvas">
+        <iframe title="Mapa LA PISTA" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Carrer+Torres+de+Quart+1+46110+Godella+Valencia&z=16&output=embed"></iframe>
+      </div>
+      <div class="map-meta"><span data-i18n="address.mapMeta">Carrer Torres de Quart, 1, 46110 Godella, Valencia</span><span data-i18n="address.mapNote">Fácil acceso desde Valencia</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--facilities" id="clubIntroduction">
+  <div class="facilities-hero">
+    <img src="https://images.unsplash.com/photo-1766255604833-6920695481e3?auto=format&fit=crop&q=80&w=1600" alt="Vista aérea de varias pistas de tenis" data-i18n-alt="facility.imageAlt" loading="lazy">
+    <div class="facilities-hero__text">
+      <h2 data-i18n="facilities.hero">Todo entre<br><em>el primer servicio</em><br>y el último punto</h2>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div><div class="logo">LA PISTA</div><p data-i18n="address.footer">Carrer Torres de Quart, 1, 46110 Godella, Valencia, España<br>© 2026 LA PISTA Tennis Club</p></div>
+    <div><strong data-i18n="footer.club">Club</strong><a href="#courtsSection" data-i18n="nav.courts">Pistas</a><a href="#coaching" data-i18n="nav.coaching">Entrenamiento</a><a href="#membership" data-i18n="nav.membership">Membresía</a></div>
+    <div><strong data-i18n="footer.info">Info</strong><a href="privacy.html" data-i18n="footer.privacy">Privacidad</a><a href="terms.html" data-i18n="footer.terms">Términos</a><a href="terms.html#cancelacion" data-i18n="footer.cancel">Cancelación 12h</a><button class="footer-link" type="button" onclick="openCookieSettings()" data-i18n="footer.cookies">Cookies</button></div>
+    <div><strong data-i18n="footer.connect">Contacto</strong><a href="mailto:hola@lapista.es">hola@lapista.es</a><a href="tel:+34961004700">+34 96 100 47 00</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="bookingModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeBooking()"></div>
+  <div class="modal__panel">
+    <div class="modal__bar">
+      <span class="label" data-i18n="booking.modalTitle">RESERVAR PISTA</span>
+      <button class="btn btn--ghost btn--small booking-new" onclick="startNewBooking()" data-i18n="booking.new">NUEVA RESERVA</button>
+      <button class="modal__close" onclick="closeBooking()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="booking-header">
+      <div class="booking-type-select" id="bookingTypeSelect">
+        <button class="booking-type-card active" data-bt="court" onclick="setBookingType('court')">
+          <strong data-i18n="booking.courtOnly">SOLO PISTA</strong>
+          <span data-i18n="booking.courtOnlyDesc">Reserva una pista sin entrenador.</span>
+        </button>
+        <button class="booking-type-card" data-bt="court+coach" onclick="setBookingType('court+coach')">
+          <strong data-i18n="booking.courtCoach">PISTA + COACH</strong>
+          <span data-i18n="booking.courtCoachDesc">Reserva pista y añade entrenador.</span>
+        </button>
+      </div>
+      <div class="steps" id="bookingSteps"><span class="step active">1 <span data-i18n="steps.date">Fecha</span></span><span class="step">2 <span data-i18n="steps.time">Hora</span></span><span class="step">3 <span data-i18n="steps.duration">Duración</span></span><span class="step">4 <span data-i18n="steps.surface">Tipo de pista</span></span><span class="step">5 <span data-i18n="steps.court">Número de pista</span></span><span class="step">6 <span data-i18n="steps.pay">Pago</span></span></div>
+      <div class="stepbar"><div id="stepBarFill"></div></div>
+    </div>
+    <div class="booking-body" id="bookingBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeAuth()"></div>
+  <div class="modal__panel modal__panel--auth">
+    <button class="modal__close" onclick="closeAuth()">✕</button>
+    <div id="authBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="dashModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeDash()"></div>
+  <div class="modal__panel modal__panel--dash">
+    <button class="modal__close" onclick="closeDash()">✕</button>
+    <div class="dash-layout">
+      <aside class="dash-nav">
+        <strong>LA PISTA</strong>
+        <button class="dash-link active" data-dash="overview" data-i18n="dash.overview">Resumen</button>
+        <button class="dash-link" data-dash="bookings" data-i18n="dash.bookings">Mis reservas</button>
+        <button class="dash-link" data-dash="coaching" data-i18n="dash.coaching">Entrenamiento</button>
+        <button class="dash-link" data-dash="membership" data-i18n="dash.membership">Membresía</button>
+        <button class="dash-link" data-dash="payments" data-i18n="dash.payments">Pagos</button>
+        <button class="dash-link" data-dash="profile" data-i18n="dash.profile">Perfil</button>
+        <button class="dash-link" id="dashAdminLink" hidden onclick="closeDash();openAdmin()">Admin</button>
+        <button class="btn btn--ghost" style="margin-top:20px" onclick="logout()" data-i18n="dash.logout">Cerrar sesión</button>
+      </aside>
+      <div class="dash-main" id="dashMain"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="adminModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeAdmin()"></div>
+  <div class="modal__panel modal__panel--admin">
+    <button class="modal__close" onclick="closeAdmin()">✕</button>
+    <div class="dash-layout">
+      <aside class="dash-nav">
+        <strong>ADMIN – LA PISTA</strong>
+        <button class="dash-link active" data-adash="dashboard" data-i18n="admin.dashboard">Panel</button>
+        <button class="dash-link" data-adash="courts" data-i18n="nav.courts">Pistas</button>
+        <button class="dash-link" data-adash="bookings" data-i18n="admin.bookings">Reservas</button>
+        <button class="dash-link" data-adash="users" data-i18n="admin.users">Usuarios</button>
+        <button class="dash-link" data-adash="messages" data-i18n="admin.messages">Mensajes</button>
+        <button class="dash-link" data-adash="pricing" data-i18n="admin.pricing">Precios</button>
+      </aside>
+      <div class="dash-main" id="adminMain"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COACH PROFILE MODAL -->
+<div class="modal" id="coachProfileModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeCoachProfile()"></div>
+  <div class="modal__panel modal__panel--coach">
+    <button class="modal__close" onclick="closeCoachProfile()">✕</button>
+    <div id="coachProfileBody"></div>
+  </div>
+</div>
+
+<!-- COACH CONTACT MODAL -->
+<div class="modal" id="coachContactModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeCoachContact()"></div>
+  <div class="modal__panel modal__panel--contact" role="dialog" aria-modal="true" aria-labelledby="coachContactName">
+    <button class="modal__close" onclick="closeCoachContact()" aria-label="Cerrar">✕</button>
+    <div id="coachContactBody"></div>
+  </div>
+</div>
+
+<div class="cookie" id="cookie" role="region" aria-label="Cookies">
+  <p><span data-i18n="cookie.text">Solo usamos las cookies necesarias para tu sesión y, si lo aceptas, recordamos tu idioma.</span> <a href="cookies.html" data-i18n="cookie.link">Más información</a></p>
+  <div class="cookie__actions"><button class="btn btn--ghost btn--small" onclick="rejectCookies()" data-i18n="cookie.necessary">Solo necesarias</button><button class="btn btn--ghost btn--small" onclick="openCookieSettings()" data-i18n="cookie.settings">Configurar</button><button class="btn btn--accent btn--small" onclick="acceptAllCookies()" data-i18n="cookie.accept">Aceptar todas</button></div>
+</div>
+<div class="modal" id="cookieModal" aria-hidden="true">
+  <div class="modal__backdrop" onclick="closeCookieSettings()"></div>
+  <div class="modal__panel modal__panel--auth" aria-labelledby="cookieModalTitle">
+    <button class="modal__close" onclick="closeCookieSettings()">✕</button>
+    <div id="cookieModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
